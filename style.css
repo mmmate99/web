@@ -1,0 +1,324 @@
+body {
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at center, #aee1f9, #66a6ff);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/*csíkok körbe*/
+.track {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.runner {
+  position: absolute;
+  width: 200px;
+  height: 12px;
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+  border-radius: 3px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.6);
+  offset-path: var(--track-path);
+  offset-rotate: auto;
+  animation: run1 10s linear infinite;
+}
+
+.runner2 {
+  background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  animation: run2 10s linear infinite reverse;
+}
+
+@keyframes run1 {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+@keyframes run2 {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+
+/* Fő játék konténer */
+.game-container {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.2);
+  padding: 40px;
+  width: min(90%, 600px);
+  text-align: center;
+  z-index: 1;
+}
+
+/* Buborékok oldalakon */
+.side-bubbles {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.side-bubbles.left { left: 5%; }
+.side-bubbles.right { right: 5%; }
+
+.side-bubbles .bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  animation: pulse 6s ease-in-out infinite alternate;
+}
+
+.side-bubbles .bubble:nth-child(1) { width: 120px; height: 120px; top: -100px; left: 0; }
+.side-bubbles .bubble:nth-child(2) { width: 200px; height: 200px; top: 100px; left: 50px; animation-delay: 1s; }
+.side-bubbles .bubble:nth-child(3) { width: 80px; height: 80px; top: 250px; left: -40px; animation-delay: 2s; }
+
+
+@keyframes pulse {
+  from { transform: scale(0.8); opacity: 0.3; }
+  to { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* Egyéb UI */
+
+h1 {
+  margin-top: 20px;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.scoreboard {
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.choices {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+/* Choices ikonok nagyobbítva */
+.choices img {
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.3);
+  padding: 10px;
+}
+
+.choices img:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+#opponent-choice {
+  margin: 20px auto;
+  width: 100px;
+  height: 100px;
+  border: 3px solid #ccc;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  font-size: 48px;
+}
+
+#result {
+  font-size: 28px;
+  margin-top: 20px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#result.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#result.win {
+  animation: pop 0.4s ease;
+}
+
+#result.lose {
+  animation: shake 0.5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.6); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-10px); }
+  80% { transform: translateX(10px); }
+}
+
+/* Overlay teljes képernyős réteg */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  position: relative;
+  background: #fff;
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 500px;
+  width: 80%;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+#overlay-text {
+  font-size: 26px;
+  margin-bottom: 30px;
+}
+
+#newGameBtn {
+  padding: 12px 30px;
+  background: #4CAF50;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Effekt canvas */
+#effect-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+#effectCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Restart gomb szebb */
+#restart {
+  margin-top: 20px;
+  padding: 14px 30px;
+  font-size: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4CAF50, #66bb6a);
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#restart:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+#restart:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.help-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 18px;
+  background: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  z-index: 200;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.help-button:hover {
+  background: #1976d2;
+}
+
+/* Modal háttér */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 150;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+/* Modal tartalom */
+.modal-content {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 500px;
+  width: 80%;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.modal-content p {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #666;
+}
+
+.close:hover {
+  color: #000;
+}

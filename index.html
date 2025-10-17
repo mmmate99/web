@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<head lang="hu">
+    <meta charset="UTF-8">
+    <title>Kő Papír olló</title>
+    <link rel="stylesheet" href="style.css?v=<?=time()?>">
+</head>
+<body>
+    <div class="track">
+            <div class="runner"></div>
+            <div class="runner runner2"></div>
+    </div>
+    <script>
+        function updateTrackPath() {
+            const w = window.innerWidth - 20;  // 10px margó mindkét oldalon
+            const h = window.innerHeight - 20;
+
+            const path = `path("M 10 10 H ${w} V ${h} H 10 Z")`;
+            document.documentElement.style.setProperty('--track-path', path);
+        }
+
+        window.addEventListener('resize', updateTrackPath);
+        updateTrackPath();
+    </script>
+
+    <!-- Buborékok díszítésként bal és jobb oldalon -->
+    <div class="side-bubbles left">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    <div class="side-bubbles right">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <button id="helpBtn" class="help-button">❓ Súgó</button>
+
+<div id="helpModal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeHelp" class="close">&times;</span>
+    <h2>Játékszabályok</h2>
+    <p>Ez egy Kő-Papír-Olló játék, amely Bo5 rendszerben zajlik.</p>
+    <p>Az a játékos nyer, aki először <strong>3 győzelmet</strong> ér el.</p>
+    <p>Ha eldőlt a párharc, konfetti vagy eső effektussal jelezzük az eredményt!</p>
+  </div>
+</div>
+
+
+    <!-- Tartalom konténer -->
+    <div class="game-container">
+        <h1>Kő - Papír - Olló</h1>
+
+        <div class="scoreboard">
+            <p>Győzelmek: <span id="wins">0</span></p>
+            <p>Vereségek: <span id="losses">0</span></p>
+            <p>Döntetlenek: <span id="draws">0</span></p>
+        </div>
+
+        <div class="choices">
+            <img src="rock.png" alt="Kő" data-choice="rock">
+            <img src="paper.png" alt="Papír" data-choice="paper">
+            <img src="scissors.png" alt="Olló" data-choice="scissors">
+        </div>
+
+        <div class="opponent">
+            <h2>Ellenfél választása:</h2>
+            <div id="opponent-choice"></div>
+        </div>
+
+        <h2 id="result"></h2>
+
+        <button id="restart" disabled>Újra</button>
+    </div>
+
+    <div id="overlay" class="hidden">
+        <canvas id="effectCanvas"></canvas>
+        <div class="overlay-content">
+            <h2 id="overlay-text"></h2>
+            <button id="newGameBtn">Új játék</button>
+        </div>
+    </div>
+    
+
+    <script src="script.js?v=<?=time()?>"></script>
+</body>
+</html>
